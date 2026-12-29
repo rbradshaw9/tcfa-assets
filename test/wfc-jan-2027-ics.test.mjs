@@ -4,7 +4,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const read = (name) => readFileSync(new URL(`../${name}`, import.meta.url), "utf8");
-const ics = read("wealth-freedom-challenge-jan-2027.ics");
+const raw = read("wealth-freedom-challenge-jan-2027.ics");
+const ics = raw.replace(/\r\n/g, "\n");
+
+test("every line ends in CRLF", () => {
+  assert.doesNotMatch(raw, /(^|[^\r])\n/);
+});
 
 test("five daily sessions from Mon Jan 11 2027, 17:00-18:00 UTC", () => {
   assert.match(ics, /^DTSTART:20270111T170000Z$/m);
